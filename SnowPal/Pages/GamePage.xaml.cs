@@ -23,6 +23,7 @@ namespace SnowPal.Pages
     /// </summary>
     public sealed partial class GamePage : Page
     {
+        public MainViewModel ViewModel { get; } = new();
         public GamePage()
         {
             InitializeComponent();

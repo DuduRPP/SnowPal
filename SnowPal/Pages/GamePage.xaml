@@ -3,7 +3,7 @@
     x:Class="SnowPal.Pages.GamePage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:SnowPal.Pages"
+    xmlns:local="using:SnowPal.Models"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
@@ -39,7 +39,7 @@
         </Grid>
 
         <!-- Word Display Area -->
-        <TextBlock x:Name="Word" Grid.Row="2" Grid.ColumnSpan="2" Text="_ _ _ _ _ " FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10"/>
+        <TextBlock x:Name="Word" Grid.Row="2" Grid.ColumnSpan="2" Text="{x:Bind ViewModel.WordDisplay, Mode=OneWay}" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10"/>
 
         <!-- Popup for message -->
     </Grid>

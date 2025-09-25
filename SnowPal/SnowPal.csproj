@@ -45,9 +45,6 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.250401001" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Models\" />
-  </ItemGroup>
-  <ItemGroup>
     <Page Update="Pages\GamePage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
