@@ -19,7 +19,7 @@ namespace SnowPal.Models
         // Messages for winning and losing the game
 
         // Properties for the current game state
-        public string CurrentWord { get; private set; }
+        public string CurrentWord { get; private set; } = string.Empty;
         public char[] GuessedWord { get; private set; } = [];
 
         public Game()

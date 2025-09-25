@@ -6,7 +6,9 @@
     xmlns:local="using:SnowPal.Models"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    x:Name="ThisPage"
+    >
 
     <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
         <Grid.RowDefinitions>
@@ -34,9 +36,24 @@
         </StackPanel>
 
         <!-- Alphabet Buttons -->
-        <Grid x:Name="AlphabetButtonsGridView" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,50,10,10" >
-            <Button Content="A" IsEnabled="True" FontSize="20"/>
-        </Grid>
+        <GridView x:Name="AlphabetButtonsGridView" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,50,10,10" 
+        ScrollViewer.HorizontalScrollMode="Enabled"
+        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+        ScrollViewer.VerticalScrollMode="Disabled"
+        ScrollViewer.VerticalScrollBarVisibility="Hidden"
+        ItemsSource="{x:Bind ViewModel.Letters}">
+                <GridView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsWrapGrid Orientation="Horizontal" MaximumRowsOrColumns="10"/>
+                    </ItemsPanelTemplate>
+                </GridView.ItemsPanel>
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="local:GameLetter">
+                        <Button Content="{x:Bind Character}" IsEnabled="{x:Bind IsAvailable, Mode=OneWay}" CommandParameter="{x:Bind Character}"
+                Command="{Binding ViewModel.LetterGuessedCommand, ElementName=ThisPage}"/>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+        </GridView>
 
         <!-- Word Display Area -->
         <TextBlock x:Name="Word" Grid.Row="2" Grid.ColumnSpan="2" Text="{x:Bind ViewModel.WordDisplay, Mode=OneWay}" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10"/>
