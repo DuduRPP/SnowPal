@@ -37,6 +37,12 @@ namespace SnowPal
         [ObservableProperty]
         public partial List<GameLetter> Letters { get; set; }
 
+        private string ImageSourcePath = "ms-appx:///Assets/snow-{0}.png";
+
+        [ObservableProperty]
+        public partial string ImageSorce { get; set; }
+
+
         public MainViewModel()
         {
             PopUpToDisplay = "false";
@@ -111,11 +117,13 @@ namespace SnowPal
                     foundLetter.IsAvailable = false;
                 }
             }
-            Debug.WriteLine("Updating properties...");
+            Debug.WriteLine($"Updating properties... {ImageSorce}");
             WordDisplay = string.Join(" ", _game.GuessedWord);
 
             IncorrectGuesses = _game.IncorrectGuesses;
             GuessesLeft = _game.GuessesLeft;
+
+            ImageSorce = string.Format(ImageSourcePath, IncorrectGuesses);
         }
 
         private void SetLettersIsEnabled(bool status)
