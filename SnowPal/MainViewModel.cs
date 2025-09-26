@@ -16,6 +16,22 @@ namespace SnowPal
         private readonly Game _game;
 
         [ObservableProperty]
+        public partial int IncorrectGuesses { get; set; }
+
+        [ObservableProperty]
+        public partial int GuessesLeft { get; set; }
+
+        [ObservableProperty]
+        public partial string MessageTitle { get; set; }
+
+        [ObservableProperty]
+        public partial string MessageContent { get; set; }
+
+        [ObservableProperty]
+        public partial string PopUpToDisplay { get; set; }
+
+
+        [ObservableProperty]
         public partial string WordDisplay { get; set; }
 
         [ObservableProperty]
@@ -23,6 +39,7 @@ namespace SnowPal
 
         public MainViewModel()
         {
+            PopUpToDisplay = "false";
             _game = new Game();
             Letters = new List<GameLetter>();
             for (char c = 'A'; c <= 'Z'; c++)
@@ -44,17 +61,43 @@ namespace SnowPal
         public void OnLetterGuessed(char LetterValue)
         {
             Debug.WriteLine($"Letter guessed: {LetterValue}");
-            UpdateProperties(LetterValue);
+            _game.PlayGame(LetterValue);
+            if (_game.GameEnd)
+            {
+                EndGame();
+            }
+            else
+            {
+                UpdateProperties(LetterValue);
+            }
         }
 
 
         // Ends the game, disables letters, and shows the end game message
+        private void EndGame()
+        {
+            SetLettersIsEnabled(false);
+            UpdateProperties();
+            ShowEndGameMessage();
+        }
 
 
         // Command executed when the popup close button is clicked
-
+        [RelayCommand]
+        public void ClosePopupClicked()
+        {
+            PopUpToDisplay = "false";
+            SetLettersIsEnabled(true);
+            StartNewGame();
+        }
 
         // Shows the end game message in a popup
+        private void ShowEndGameMessage()
+        {
+            MessageTitle = _game.MessageTitle;
+            MessageContent = _game.MessageContent;
+            PopUpToDisplay = "true";
+        }
 
 
         // Updates the properties bound to the UI
@@ -71,6 +114,16 @@ namespace SnowPal
             Debug.WriteLine("Updating properties...");
             WordDisplay = string.Join(" ", _game.GuessedWord);
 
+            IncorrectGuesses = _game.IncorrectGuesses;
+            GuessesLeft = _game.GuessesLeft;
+        }
+
+        private void SetLettersIsEnabled(bool status)
+        {
+            foreach (var letter in Letters)
+            {
+                letter.IsAvailable = status;
+            }
         }
     }
 }

@@ -32,7 +32,7 @@
         <!-- Guesses Left Display -->
         <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="10">
             <TextBlock Text="Guesses Left: " FontSize="20"/>
-            <TextBlock Text="6" FontSize="20"/>
+            <TextBlock Text="{x:Bind ViewModel.GuessesLeft, Mode=OneWay}" FontSize="20"/>
         </StackPanel>
 
         <!-- Alphabet Buttons -->
@@ -59,5 +59,16 @@
         <TextBlock x:Name="Word" Grid.Row="2" Grid.ColumnSpan="2" Text="{x:Bind ViewModel.WordDisplay, Mode=OneWay}" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="10"/>
 
         <!-- Popup for message -->
+        <Grid x:Name="Output">
+            <Popup x:Name="StandardPopup" IsLightDismissEnabled="False" IsOpen="{x:Bind ViewModel.PopUpToDisplay, Mode=OneWay}">
+                <Border BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}" Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}">
+                    <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12">
+                        <TextBlock Text="{x:Bind ViewModel.MessageTitle, Mode=OneWay}" />
+                        <TextBlock Text="{x:Bind ViewModel.MessageContent, Mode=OneWay}"/>
+                        <Button Content="Close" Command="{Binding ViewModel.ClosePopupClickedCommand, ElementName=ThisPage}"/>
+                    </StackPanel>
+                </Border>
+            </Popup>
+        </Grid>
     </Grid>
 </Page>
