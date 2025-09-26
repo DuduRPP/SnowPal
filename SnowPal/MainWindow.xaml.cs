@@ -29,7 +29,7 @@ namespace SnowPal
         public MainWindow()
         {
             InitializeComponent();
-            MainFrame.Navigate(typeof(GamePage));
+            MainFrame.Navigate(typeof(MenuPage));
         }
     }
 }

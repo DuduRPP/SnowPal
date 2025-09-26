@@ -28,5 +28,10 @@ namespace SnowPal.Pages
         {
             InitializeComponent();
         }
+
+        public void MainMenu_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(MenuPage));
+        }
     }
 }

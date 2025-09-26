@@ -22,42 +22,45 @@ namespace SnowPal
         public partial int GuessesLeft { get; set; }
 
         [ObservableProperty]
-        public partial string MessageTitle { get; set; }
+        public partial string MessageTitle { get; set; } = string.Empty;
 
         [ObservableProperty]
-        public partial string MessageContent { get; set; }
+        public partial string MessageContent { get; set; } = string.Empty;
 
         [ObservableProperty]
-        public partial string PopUpToDisplay { get; set; }
-
-
-        [ObservableProperty]
-        public partial string WordDisplay { get; set; }
+        public partial string PopUpToDisplay { get; set; } = "false";
 
         [ObservableProperty]
-        public partial List<GameLetter> Letters { get; set; }
+        public partial string WordDisplay { get; set; } = string.Empty;
+
+        [ObservableProperty]
+        public partial List<GameLetter> Letters { get; set; } = new List<GameLetter>();
 
         private string ImageSourcePath = "ms-appx:///Assets/snow-{0}.png";
 
         [ObservableProperty]
-        public partial string ImageSorce { get; set; }
+        public partial string ImageSorce { get; set; } = string.Empty;
 
 
         public MainViewModel()
         {
-            PopUpToDisplay = "false";
             _game = new Game();
-            Letters = new List<GameLetter>();
-            for (char c = 'A'; c <= 'Z'; c++)
-            {
-                Letters.Add(new GameLetter(c));
-            }
             StartNewGame();
         }
 
         // Starts a new game and updates the properties
         public void StartNewGame()
         {
+            
+            _game.StartNewGame();
+
+            PopUpToDisplay = "false";
+            
+            Letters = new List<GameLetter>();
+            for (char c = 'A'; c <= 'Z'; c++)
+            {
+                Letters.Add(new GameLetter(c));
+            }
 
             UpdateProperties();
         }

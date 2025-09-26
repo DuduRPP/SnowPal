@@ -66,7 +66,8 @@
                     <StackPanel Style="{StaticResource VerticalCenterStackPanel}">
                         <TextBlock Text="{x:Bind ViewModel.MessageTitle, Mode=OneWay}" Style="{StaticResource LargerTextBlock}" />
                         <TextBlock Text="{x:Bind ViewModel.MessageContent, Mode=OneWay}" Style="{StaticResource BaseTextBlock}"/>
-                        <Button Content="Close" Command="{Binding ViewModel.ClosePopupClickedCommand, ElementName=ThisPage}" Style="{StaticResource PopupButton}"/>
+                        <Button Content="New Game" Command="{Binding ViewModel.ClosePopupClickedCommand, ElementName=ThisPage}" Style="{StaticResource PopupButton}"/>
+                        <Button Content="Main Menu" Click="MainMenu_Click" Style="{StaticResource PopupButton}"/>
                     </StackPanel>
                 </Border>
             </Popup>

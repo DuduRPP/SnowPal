@@ -36,15 +36,15 @@ namespace SnowPal.Models
         public int GuessesLeft => MaxIncorrectGuesses - IncorrectGuesses;
         public bool GameEnd {  get; private set; }
         public bool GameWon { get; private set; }
-        public string MessageTitle { get; private set; }
-        public string MessageContent { get; private set; }
+        public string MessageTitle { get; private set; } = string.Empty;
+        public string MessageContent { get; private set; } = string.Empty;
 
         public string CurrentWord { get; private set; } = string.Empty;
         public char[] GuessedWord { get; private set; } = [];
 
         public Game()
         {
-            StartNewGame();
+            //StartNewGame();
         }
 
         public void StartNewGame()
